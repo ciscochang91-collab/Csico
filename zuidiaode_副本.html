@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Only One Left</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Neue+Montreal:wght@300;400;500;700&family=PP+Mori:wght@400;700;900&display=swap');
+    
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+        background:#faf9f7;
+        color:#111;
+        font-family:'Neue Montreal', sans-serif;
+        overflow:hidden;
+        height:100vh;
+        cursor:none;
+    }
+    #cursor {
+        position:fixed; width:28px; height:28px; background:rgba(255,105,180,0.15);
+        border:2px solid #ff3366; border-radius:50%; pointer-events:none;
+        z-index:9999; left:-20px; top:-20px; transition:all 0.08s;
+        mix-blend-mode:soft-light;
+    }
+    .page {
+        position:absolute; top:0; left:0; width:100%; height:100vh;
+        display:flex; align-items:center; justify-content:center;
+        opacity:0; visibility:hidden; transition:all 1.2s cubic-bezier(0.77,0,0.18,1);
+    }
+    .page.active { opacity:1; visibility:visible; z-index:10; }
+    
+    /* 高级浅色调 */
+    .bg-cream { background:#faf9f7; }
+    .text-gold { color:#d4af37; }
+    .text-red { color:#ff3366; }
+    .btn-buy {
+        background:#d4af37; color:#000; padding:1.2rem 3.5rem; font-size:2.2rem;
+        font-weight:900; border:none; border-radius:60px; cursor:none;
+        box-shadow:0 15px 40px rgba(212,175,55,0.3); transition:all 0.3s;
+    }
+    .btn-buy:hover { transform:scale(1.12); box-shadow:0 20px 50px rgba(212,175,55,0.45); }
+    
+    /* 抖动动画 */
+    @keyframes shake1 { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+    @keyframes shake2 { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-9px)} 40%,80%{transform:translateX(9px)} }
+    @keyframes shake3 { 0%,100%{transform:translateX(0)} 15%,45%,75%{transform:translateX(-15px)} 30%,60%,90%{transform:translateX(15px)} }
+    @keyframes flash { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    @keyframes blurIn { from {filter:blur(4px)} to {filter:blur(0)} }
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+
+<!-- Page 1 - 三大交互按钮 -->
+<div class="page active bg-cream" id="p1">
+    <div style="text-align:center; max-width:90%;">
+        <h1 style="font-family:'PP Mori'; font-size:clamp(4rem,12vw,9rem); font-weight:900; margin:0 0 1rem; color:#d4af37;">
+            ONLY ONE LEFT
+        </h1>
+        <p id="timer" style="font-size:clamp(6rem,16vw,12rem); color:#ff3366; font-weight:900; margin:1rem 0;">
+            00:09
+        </p>
+        <p style="font-size:1.8rem; margin:2rem 0 3rem; opacity:0.85;">
+            A phrase that turns calm browsing into a race.<br>
+            A moment where your heartbeat syncs with a countdown.
+        </p>
+
+        <!-- 交互按钮1：BUY NOW → 白屏 + 倒计时狂降 -->
+        <button class="btn-buy" onclick="buyNow()">BUY NOW</button><br><br>
+
+        <!-- 交互按钮2：标题点击 → 金光 + 轻震 -->
+        <button style="background:none; border:none; font-size:3rem; cursor:none; color:#d4af37;"
+                onclick="titleShock()">Tap the title to feel the urge</button><br><br>
+
+        <!-- 交互按钮3：直接进入下一页 -->
+        <button style="background:none; border:2px solid #ff3366; color:#ff3366; padding:0.8rem 2.5rem;
+                        border-radius:50px; font-weight:700; font-size:1.5rem; cursor:none;"
+                onclick="nextPage(2)">Enter the experience →</button>
+    </div>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="p2">
+    <div style="display:flex; width:100%; height:100%;">
+        <div style="width:50%; background:#ff3366; color:#fff; padding:6vw; display:flex; flex-direction:column; justify-content:center; font-size:1.8rem;">
+            <p>“This is today’s lowest price. Last unit. Don’t miss it!”</p>
+            <p>“Guys, I’m telling you, this deal won’t come back.”</p>
+            <p style="margin-top:2rem; background:rgba(255,255,255,0.25); padding:1rem 2rem; border-radius:30px; display:inline-block;">
+                User123 just placed an order!
+            </p>
+        </div>
+        <div style="width:50%; background:#faf9f7; padding:6vw; font-size:2rem; font-style:italic; color:#333;">
+            You are not buying a product.<br>
+            You are buying the fear of missing out.
+        </div>
+    </div>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="p3">
+    <div style="display:flex; width:100%; height:100%;">
+        <div style="width:50%; background:#ff3366; color:#fff; padding:6vw; font-size:1.9rem;">
+            <p>“Just sold 300 units in one minute!”</p>
+            <p>“Inventory flashing red! It’s now or never!”</p>
+        </div>
+        <div style="width:50%; background:#faf9f7; padding:6vw; font-size:2rem;">
+            <p style="animation:shake1 0.7s forwards 0.5s;">
+                Your rational mind says:<br>“I don’t need this.”
+            </p>
+            <p style="margin-top:2rem;">Your anxious mind asks:<br>“What if I regret not buying?”</p>
+        </div>
+    </div>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="p4">
+    <div style="display:flex; width:100%; height:100%;">
+        <div style="width:50%; background:#ff3366; color:#fff; padding:6vw; font-size:1.8rem;">
+            <p>“Trust me, I wouldn’t recommend anything I don’t use myself.”</p>
+            <p>“This is family price—only for my audience.”</p>
+        </div>
+        <div style="width:50%; background:#faf9f7; padding:6vw; font-size:1.9rem;">
+            <p style="animation:shake2 1s forwards 0.5s; filter:blur(1px); animation-delay:0.8s;">Parasocial trust feels real.</p>
+            <p style="animation:shake2 1s forwards 1.2s;">Scarcity feels real.</p>
+            <p style="animation:shake2 1s forwards 1.6s;">Urgency feels real.</p>
+            <p style="margin-top:2rem;">But all of them can be manufactured.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Page 5 -->
+<div class="page" id="p5" style="background:#faf9f7; text-align:center;">
+    <p style="font-size:10rem; color:#ff3366; animation:flash 0.5s infinite;">00:03</p>
+    <p style="font-size:9rem; animation:shake3 1.2s infinite;">00:02</p>
+    <p style="font-size:11rem; color:#ff3366; animation:flash 0.4s infinite;">00:01</p>
+    <p style="font-size:4rem; margin-top:2rem; color:#ff3366; font-weight:900;">“JUST GET IT!”</p>
+    <p style="font-size:2.2rem; margin-top:3rem;">
+        This is the moment…<br>where emotion overtakes logic.
+    </p>
+</div>
+
+<!-- Page 6 -->
+<div class="page" id="p6" style="background:#faf9f7; text-align:center; color:#111;">
+    <h2 style="font-size:6rem;">You didn’t plan to buy it.</h2>
+    <p style="font-size:3rem; margin-top:3rem;">But the system planned for you.</p>
+</div>
+
+<!-- Page 7 -->
+<div class="page" id="p7" style="background:#faf9f7; text-align:center;">
+    <p style="font-size:2.5rem; max-width:800px; margin:0 auto 4rem;">
+        What you purchased wasn’t only an item.<br>You purchased:
+    </p>
+    <ul style="font-size:2rem; line-height:2.5; margin-bottom:4rem;">
+        <li>urgency</li><li>scarcity</li><li>validation</li>
+        <li>the feeling of winning</li><li>relief from FOMO</li>
+    </ul>
+    <p style="font-size:2.2rem; font-style:italic;">
+        The product was optional.<br>The emotion was not.
+    </p>
+</div>
+
+<!-- Page 8 -->
+<div class="page" id="p8" style="background:#000; color:#faf9f7; text-align:center;">
+    <div style="max-width:90%;">
+        <h2 style="font-size:clamp(3rem,10vw,7rem); font-family:'PP Mori'; font-weight:900;">
+            You thought you were choosing.
+        </h2>
+        <p style="font-size:2.5rem; margin:4rem 0;">
+            But every choice was already designed.
+        </p>
+        <p style="font-size:clamp(4rem,12vw,8rem); color:#d4af37;">
+            Only One Left.<br>And it was you.
+        </p>
+    </div>
+</div>
+
+<script>
+    // 鼠标光标
+    document.addEventListener('mousemove', e => {
+        document.getElementById('cursor').style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    });
+
+    // 翻页函数
+    function nextPage(n) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('p'+n).classList.add('active');
+    }
+
+    // 三大交互
+    function buyNow() {
+        document.body.style.background = '#fff';
+        setTimeout(() => document.body.style.background = '#faf9f7', 120);
+        let t = 8;
+        const iv = setInterval(() => {
+            document.getElementById('timer').textContent = '00:0'+t;
+            t--;
+            if(t<0) { clearInterval(iv); document.getElementById('timer').textContent = 'SOLD OUT'; }
+        }, 250);
+    }
+    function titleShock() {
+        document.querySelector('#p1 h1').style.textShadow = '0 0 80px #d4af37';
+        document.body.style.animation = 'shake1 0.6s';
+        setTimeout(() => document.body.style.animation = '', 600);
+    }
+
+    // 键盘/空格/点击任意处也可翻页（锦上添花）
+    document.addEventListener('click', () => {
+        let cur = document.querySelector('.page.active').id;
+        let next = parseInt(cur.slice(1)) + 1;
+        if(next <= 8) nextPage(next);
+    });
+</script>
+</body>
+</html>
